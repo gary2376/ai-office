@@ -1,0 +1,4 @@
+{"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"curl -H 'Bearer placeholder value' https://example.invalid\"}","call_id":"fake-call"}}
+{"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{}"}}
+{"type":"response_item","payload":{"type":"function_call_output","output":"FAKE_RESULT","call_id":"fake-call"}}
+{broken

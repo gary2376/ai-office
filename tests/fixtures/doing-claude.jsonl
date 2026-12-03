@@ -1,0 +1,4 @@
+{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"/fake/input.txt"}},{"type":"tool_use","name":"Write","input":{"file_path":"/fake/project/範例.ts","content":"FAKE_FILE_CONTENT"}}]}}
+{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Edit","input":{}}]}}
+{"type":"user","message":{"content":[{"type":"tool_result","content":"FAKE_RESULT"}]}}
+{broken

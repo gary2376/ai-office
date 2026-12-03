@@ -1,0 +1,26 @@
+{
+  "name": "ai-office",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --dir tests",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "build:hook": "node scripts/build.mjs --hook-only",
+    "pack": "node scripts/pack.mjs",
+    "start": "npm run build && electron dist/main.cjs",
+    "smoke": "npm run build && node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@types/node": "^26.6.11",
+    "electron": "^45.5.0",
+    "esbuild": "^0.28.2",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "main": "dist/main.cjs"
+}

@@ -1,0 +1,21 @@
+# Python / 環境
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+node_modules/
+dist/
+/build/
+/out/
+.env
+# 產出資料不進版控（保留說明檔）
+data/*
+!data/README.md
+# 私人資料：規劃文件、個資、備份、發文稿（不可 git add -f）
+local/
+*.bundle
+.DS_Store
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/

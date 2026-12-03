@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>AI 辦公室</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./renderer.js"></script>
+</head>
+<body>
+  <main id="scene" aria-label="AI 辦公室" hidden>
+    <canvas id="room" aria-hidden="true"></canvas>
+    <div id="hotspots"></div>
+    <div id="desk-labels" aria-hidden="true"></div>
+    <div id="desk-bubbles"></div>
+    <output id="badge" aria-label="工作中 session 數"></output>
+    <output id="waiting-badge" hidden></output>
+    <output id="lobby-overflow" hidden></output>
+    <p id="lobby-status" role="status"></p>
+    <section id="board" aria-label="待辦任務"></section>
+    <div id="panel-actions">
+      <button id="open-activity" type="button" aria-controls="panel" aria-expanded="false"></button>
+      <button id="open-settings" type="button" aria-controls="panel" aria-expanded="false"></button>
+      <button id="open-usage" type="button" aria-controls="panel" aria-expanded="false"></button>
+      <button id="open-history" type="button" aria-controls="panel" aria-expanded="false"></button>
+    </div>
+  </main>
+  <aside id="panel" aria-labelledby="panel-title" hidden>
+    <header class="panel-header">
+      <h1 id="panel-title"></h1>
+      <button id="panel-close" type="button" aria-label="關閉面板">×</button>
+    </header>
+    <div id="panel-content"></div>
+    <p id="panel-message" role="status"></p>
+  </aside>
+  <section id="screen-status" aria-labelledby="screen-title">
+    <h1 id="screen-title">正在載入辦公室</h1>
+    <p id="screen-message" role="status">正在讀取員工名冊與場景素材…</p>
+    <button id="reload" type="button" hidden>重新載入</button>
+  </section>
+</body>
+</html>

@@ -1,0 +1,52 @@
+const colors = {
+  ink: '#10161e', shadow: '#161f29', steelDark: '#202c38',
+  steel: '#344451', steelLight: '#4c5e6d', edge: '#798f9e',
+  floor: '#2a3742', panel: '#132733', glass: '#18343f',
+  cyanDim: '#235969', cyan: '#3dd7ed', ice: '#acf4fa',
+  amberDim: '#744c32', amber: '#ffa34a', warm: '#ffe0a0',
+  teal: '#248c8d', leaf: '#73ab58',
+  night: '#101d34', skyline: '#1c3855', skylineLight: '#2c5672',
+  foliageDark: '#1c3a34', foliageLight: '#a6c26c',
+
+  personOutline: '#101821',
+  personSkin: '#e2a575',
+  personSkinLight: '#ffd09b',
+  personSkinDark: '#995d4c',
+  orangeHairDark: '#793a2b',
+  orangeHair: '#c46a37',
+  orangeHairLight: '#ff9f4d',
+  orangeHairShine: '#ffd27e',
+  orangeCoatDark: '#503831',
+  orangeCoat: '#80513e',
+  orangeCoatLight: '#ffab61',
+  tealHairDark: '#193f4e',
+  tealHair: '#2e7887',
+  tealHairLight: '#4ac3ce',
+  tealHairShine: '#a2f0ee',
+  tealCoatDark: '#213544',
+  tealCoat: '#2c5768',
+  tealCoatLight: '#55c4d4',
+  grayHairDark: '#424553',
+  grayHair: '#6d7180',
+  grayHairLight: '#9a9faa',
+  grayHairShine: '#cdd0cc',
+  grayCoatDark: '#303747',
+  grayCoat: '#4c576a',
+  grayCoatLight: '#9aabbd',
+
+  lampGold: '#f7b85f',
+  screenOff: '#252837',
+  screenGlass: '#36394b',
+  screenOn: '#263c62',
+  screenHeader: '#3c577e',
+  codeBlue: '#90c4e0',
+  codeLilac: '#bea9db',
+  codeGreen: '#a9ddb6',
+  workGreen: '#75c88a',
+  offlineGray: '#858b99',
+};
+
+export const palette = Object.fromEntries(Object.entries(colors).map(([name, hex]) => {
+  const value = Number.parseInt(hex.slice(1), 16);
+  return [name, [value >> 16, (value >> 8) & 255, value & 255, 255]];
+}));
