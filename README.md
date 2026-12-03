@@ -8,29 +8,40 @@
 
 ## 系統特色
 
-| 畫面 | 可以做什麼 |
-| --- | --- |
-| 多 agent 單一介面 | 在同一間辦公室查看多個 Claude Code／Codex CLI 工作階段的進度與待回覆事項，也能從白板交辦待辦。 |
-| 書架 | 列出並開啟名冊指定的共用規則檔。讓新加入的 AI 的指示檔指向同一份共用入口，它就能從一開始依循你的規則。 |
-| 鐵櫃 | 依座位上的工作階段列出並開啟專案規則與限制，例如 `AGENTS.md`，以及專案地圖中可用的檔案和資料夾。 |
-| 用量與額度 | 從本機紀錄統計今日、近 5 小時及近 7 天的 token。有收到額度資料時會顯示剩餘額度，偏低時可發送提醒。 |
-| 工作階段與歷史 | 搜尋、釘選或重新命名已載入的工作階段，也能搜尋近 14 天的 Claude 提示紀錄。可從 App 在 Terminal 接續或分支 Claude／Codex 對話。 |
-| 通知 | 依設定發送 macOS 通知，例如支援的 hook 回報等待回覆或工作完成時。 |
+以下截圖使用 smoke 示範資料，工作階段、待辦與用量都是模擬的。
 
-書架與鐵櫃提供檔案入口。AI 是否讀取這些檔案，取決於各 AI 的指示檔與設定。
+### 多個 agent，一個畫面
+書桌是工作中的 session，會議室收納待命的 session。白板可以新增、勾選待辦，並直接交辦給 Claude Code 或 Codex CLI。
 
-以下四張截圖使用 smoke 示範資料，包含模擬的工作階段、待辦及用量。
+<img src="docs/diagrams/office.png" alt="像素辦公室：書桌、會議室與待辦白板" width="720">
 
-<table>
-<tr>
-<td><img src="docs/diagrams/office.png" alt="像素辦公室與待辦白板"></td>
-<td><img src="docs/diagrams/waiting.png" alt="書桌上的等待回覆提示"></td>
-</tr>
-<tr>
-<td><img src="docs/diagrams/sessions.png" alt="工作階段清單與操作"></td>
-<td><img src="docs/diagrams/usage.png" alt="本機 token 統計與額度面板"></td>
-</tr>
-</table>
+### 誰在等你，一眼看到
+收到支援的 hook 事件時，書桌亮起「等你回覆」，右上角顯示待回覆數量。
+
+<img src="docs/diagrams/waiting.png" alt="書桌上的等你回覆提示" width="720">
+
+### 放在背景就好
+不用一直開著視窗。關閉視窗只是隱藏，App 繼續在 macOS 選單列顯示工作中人數，並依設定發送等待回覆、工作完成等通知；打包版還能在設定中開啟開機啟動。要完全結束請按 Cmd+Q。
+
+### 書架與鐵櫃：規則放哪裡，一目了然
+**書架**列出並開啟名冊指定的共用規則檔。讓新加入的 AI 的指示檔指向同一份入口，它就能從一開始依循你的規則。**鐵櫃**依書桌上的工作階段列出該專案的規則與限制（例如 `AGENTS.md` 和專案地圖中的檔案）。兩者提供的是檔案入口，AI 是否讀取取決於各自的指示檔與設定。
+
+<img src="docs/diagrams/shelf.png" alt="書架面板列出共用規則檔" width="720">
+
+### session 管理與接續
+搜尋、釘選、重新命名工作階段，從 App 在 Terminal 接續或分支對話。
+
+<img src="docs/diagrams/sessions.png" alt="工作階段清單與操作按鈕" width="720">
+
+### 歷史指令搜尋
+搜尋近 14 天交代給 Claude 的指令，找到後直接接續。常見憑證格式會遮蔽。
+
+<img src="docs/diagrams/history.png" alt="歷史指令搜尋面板" width="720">
+
+### 用量與額度提醒
+統計今日、近 5 小時及近 7 天的 token；有收到額度資料時顯示剩餘額度，偏低時可提醒。
+
+<img src="docs/diagrams/usage.png" alt="token 統計與額度面板" width="720">
 
 ## 架構
 
@@ -39,7 +50,7 @@ flowchart LR
   H["Claude／Codex hooks"] --> S["本機狀態檔"]
   S --> M["Electron 主程序"]
   F["名冊、對話紀錄、Markdown 白板"] --> M
-  M <-->|受限 IPC| R["Canvas 場景與 DOM 面板"]
+  M <-->|只開放固定功能的 IPC| R["Canvas 場景與 DOM 面板"]
 ```
 
 主程序約每 3 秒更新狀態快照，用量另行更新。設計取捨見 [架構文件](docs/ARCHITECTURE.md)。
